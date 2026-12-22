@@ -1,10 +1,10 @@
-FROM crashvb/base:22.04-202303031605@sha256:ffa63321cadb7fdc937508b2976c6f919576bcbe93122a27fded24343d818315
+FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9
 ARG org_opencontainers_image_created=undefined
 ARG org_opencontainers_image_revision=undefined
 LABEL \
 	org.opencontainers.image.authors="Richard Davis <crashvb@gmail.com>" \
-	org.opencontainers.image.base.digest="sha256:ffa63321cadb7fdc937508b2976c6f919576bcbe93122a27fded24343d818315" \
-	org.opencontainers.image.base.name="crashvb/base:22.04-202303031605" \
+	org.opencontainers.image.base.digest="sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9" \
+	org.opencontainers.image.base.name="crashvb/base:26.04-202612221448" \
 	org.opencontainers.image.created="${org_opencontainers_image_created}" \
 	org.opencontainers.image.description="Image containing tmux." \
 	org.opencontainers.image.licenses="Apache-2.0" \
