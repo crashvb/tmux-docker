@@ -14,14 +14,19 @@ LABEL \
 	org.opencontainers.image.url="https://github.com/crashvb/tmux-docker"
 
 # Install packages, download files ...
+ARG PYTHON_VENV=/usr/local/share/python
 # hadolint ignore=DL3013
-RUN docker-apt git openssh-client python3 python3-pip tmux && \
-	python3 -m pip install --no-cache-dir --upgrade pip setuptools && \
-	python3 -m pip install --no-cache-dir tmuxp && \
+RUN docker-apt git openssh-client python3 python3-venv tmux && \
+	python3 -m venv "${PYTHON_VENV}" && \
+	"${PYTHON_VENV}/bin/python" -m pip install --no-cache-dir --upgrade pip setuptools && \
+	"${PYTHON_VENV}/bin/python" -m pip install --no-cache-dir tmuxp && \
+	ln --symbolic "${PYTHON_VENV}/bin/tmuxp" /usr/local/bin/tmuxp && \
 	mkdir --parents /root/.tmux /root/.tmuxp && \
 	git clone https://github.com/tmux-plugins/tpm /root/.tmux/plugins/tpm
 
-# Configure python
-RUN ln --symbolic /usr/bin/python3.8 /usr/bin/python
+# Configure: python
+RUN echo "export PYTHON_VENV=\"${PYTHON_VENV}\"" > /etc/profile.d/python.sh && \
+	echo "export PATH=\"\${PATH}:\${PYTHON_VENV}/bin\"" >> /etc/profile.d/python.sh && \
+	chmod 0755 /etc/profile.d/python.sh
 
 CMD ["/usr/bin/tmux", "new-session", "-s", "default"]
